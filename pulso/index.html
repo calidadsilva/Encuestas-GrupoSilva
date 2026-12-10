@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo Silva · Desarrollar un PULSO</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--az:#202F57;--ro:#BE1622;--ti:#EEF1F7;--gr:#5F6675;--li:#C9D0E0;--ok:#1E7B4F}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,Arial,sans-serif;color:#000;background:#F6F7FB;font-size:15px;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+header{background:#fff;border-bottom:3px solid var(--ro);padding:14px 16px;display:flex;align-items:center;gap:14px;border-radius:8px 8px 0 0}
+header img{height:42px}
+header h1{margin:0;font-size:20px;font-weight:900;color:var(--az);line-height:1.1}
+header p{margin:2px 0 0;font-size:12px;color:var(--gr)}
+.intro{background:#fff;padding:12px 16px;font-size:14px;border-radius:0 0 8px 8px;margin-bottom:12px}
+section{background:#fff;border-radius:8px;padding:12px 16px 14px;margin-bottom:12px;border:1px solid var(--li)}
+h2{margin:0 0 8px;font-size:17px;font-weight:900;color:var(--az);border-bottom:2px solid var(--ro);padding-bottom:4px}
+h3{margin:14px 0 4px;font-size:14px;font-weight:900;color:var(--az)}
+.hint{font-size:12.5px;color:var(--gr);margin:0 0 8px}
+label{display:block;font-weight:700;font-size:13.5px;color:var(--az);margin:9px 0 2px}
+label small{font-weight:400;color:var(--gr);font-size:12px;margin-left:4px}
+input[type=text],select,textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--li);border-radius:6px;background:#fff;color:#000}
+textarea{resize:vertical;min-height:54px;overflow:hidden}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--az);border-color:var(--az)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:620px){.row2{grid-template-columns:1fr}}
+.item{border:1px solid var(--li);border-radius:8px;padding:8px 10px 10px;margin:8px 0;background:#FBFBFD;position:relative}
+.item .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.item .num{font-weight:900;color:#fff;background:var(--az);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.item .quit{background:none;border:none;color:var(--ro);font-weight:700;cursor:pointer;font-size:13px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:13.5px;color:var(--az);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--az);margin:0}
+.add{background:var(--ti);color:var(--az);border:2px dashed var(--az);border-radius:8px;padding:9px;width:100%;font:inherit;font-weight:700;cursor:pointer;margin-top:4px}
+.add:hover{background:#E1E6F2}
+.radios{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.radios label{display:flex;align-items:center;gap:6px;margin:0;font-weight:700;border:2px solid var(--li);border-radius:8px;padding:8px 14px;cursor:pointer;background:var(--ti)}
+.radios input{width:18px;height:18px;accent-color:var(--az);margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--az);padding:10px 14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:5}
+.bar button{font:inherit;font-weight:900;border-radius:8px;padding:10px 20px;cursor:pointer;border:2px solid var(--az)}
+.btn-send{background:var(--az);color:#fff}
+.btn-send:disabled{opacity:.6;cursor:wait}
+.btn-sec{background:#fff;color:var(--az)}
+#estado{font-size:12.5px;color:var(--gr)}
+.panel{display:none;border-radius:8px;padding:12px 16px;margin-bottom:12px;font-size:14px}
+.panel.on{display:block}
+.err{background:#FDECEE;border:1px solid var(--ro);color:#5a0a10}
+.warn{background:#FFF8DB;border:1px solid #D9A900;color:#4a3a00}
+.good{background:#E8F5EE;border:1px solid var(--ok);color:#10402a}
+.panel ul{margin:6px 0 0 18px;padding:0}
+.nota{background:var(--ti);border-radius:8px;padding:8px 12px;font-size:12.5px;color:var(--az);margin:6px 0 8px}
+[hidden]{display:none!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:6px}
+.card{display:flex;align-items:flex-start;gap:10px;margin:0;font-weight:400;border:2px solid var(--li);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--ti);color:#000}
+.card input{width:22px;height:22px;accent-color:var(--az);margin:2px 0 0;flex:none}
+.card b{display:block;color:var(--az);font-size:14.5px;font-weight:900}
+.card small{display:block;margin:2px 0 0;font-size:12.5px;color:var(--gr);font-weight:400}
+.card:has(input:checked){border-color:var(--az);background:#fff;box-shadow:0 0 0 1px var(--az)}
+.pasos3{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0;padding:0;list-style:none;counter-reset:p}
+.pasos3 li{counter-increment:p;flex:1 1 200px;font-size:13px;color:var(--az);background:var(--ti);border-radius:8px;padding:8px 10px 8px 38px;position:relative}
+.pasos3 li:before{content:counter(p);position:absolute;left:10px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--az);color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+details.mas{border:1px dashed var(--li);border-radius:8px;padding:6px 12px;margin-top:10px;background:#FBFBFD}
+details.mas summary{cursor:pointer;font-weight:700;color:var(--az);font-size:13.5px;padding:4px 0}
+details.mas[open] summary{margin-bottom:4px}
+details.word{background:#fff;border:1px solid var(--li);border-radius:8px;padding:8px 16px;margin-bottom:12px}
+details.word summary{cursor:pointer;font-weight:900;color:var(--az);font-size:15px;padding:4px 0}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+@media(max-width:620px){.cols3{grid-template-columns:1fr}}
+.modelo{background:var(--ti);border-left:4px solid var(--az);border-radius:6px;padding:8px 12px;font-size:12.5px;color:var(--az);margin:6px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img alt="Grupo Silva" src="data:image/png;base64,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"><div><h1>Desarrollar un PULSO</h1><p>Calidad y Mejora Continua · Grupo Silva</p></div></header>
+<div class="intro">Elegí qué querés desarrollar y completá solo lo que tu tema tenga. Escribí qué se hace, quién lo hace y en qué plazo, nombrando roles y no personas. Si algo todavía no está definido, escribí <b>A definir</b> y seguí. Nada es obligatorio: si no podés completarlo todo, enviá lo que tengas y Calidad lo completa con vos. Lo que escribís se guarda solo en este equipo mientras trabajás.
+<ol class="pasos3"><li>Elegí qué querés desarrollar.</li><li>Completá lo que tengas.</li><li>Tocá <b>Enviar a Calidad</b>.</li></ol></div>
+
+<div id="pErr" class="panel err"></div>
+<div id="pWarn" class="panel warn"></div>
+<div id="pOk" class="panel good"></div>
+
+<details class="word" id="sArchivo">
+<summary>¿Preferís mandar un Word? Tocá acá</summary>
+<p class="hint">Si completar los casilleros te resulta difícil, escribí el tema en un documento Word como te quede más cómodo y subilo acá. Calidad lo recibe y lo ordena con vos.</p>
+<div class="row2">
+<div><label>Tu rol<small>Ej.: Jefe de Post Venta. Rol, no nombre</small></label><input type="text" id="archRol"></div>
+<div><label>De qué tema es<small>Opcional. Ej.: PULSO Post Venta Garantía</small></label><input type="text" id="archTema"></div>
+</div>
+<label>Tu archivo Word<small>Formato .doc o .docx, hasta 7 MB</small></label>
+<input type="file" id="archivo" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<p class="hint" id="archInfo" style="margin-top:6px"></p>
+<button type="button" class="add" id="btnArch" style="border-style:solid">Enviar el Word a Calidad</button>
+<div id="pArch" class="panel" style="margin-top:8px"></div>
+</details>
+
+<section id="sQue">
+<h2>¿Qué querés desarrollar?</h2>
+<p class="hint">Marcá lo que corresponda. Podés marcar más de una opción: solo vas a ver las secciones que necesitás.</p>
+<div class="cards">
+<label class="card"><input type="checkbox" id="qPulso" checked><span><b>Un PULSO</b><small>Un tema con su propio circuito, responsable y aprobador: política, normas y/o procedimiento.</small></span></label>
+<label class="card"><input type="checkbox" id="qGuia"><span><b>Una guía rápida para el colaborador</b><small>Una hoja con las etapas de su trabajo: qué pregunta o verifica, qué hace y con qué autorización avanza.</small></span></label>
+<label class="card"><input type="checkbox" id="qPieza"><span><b>Un instructivo o un afiche</b><small>Para explicar una tarea puntual, o para exhibir o enviar a los clientes.</small></span></label>
+</div>
+<div id="bInc">
+<h3>¿Qué incluye tu PULSO?</h3>
+<p class="hint">Un PULSO es un solo documento que reúne hasta tres partes. Dejá marcado lo que tu tema tenga y desmarcá lo demás.</p>
+<div class="cards">
+<label class="card"><input type="checkbox" id="iPol" checked><span><b>Política</b><small>Principios que orientan las decisiones y quién decide.</small></span></label>
+<label class="card"><input type="checkbox" id="iNor" checked><span><b>Normas</b><small>Reglas obligatorias y verificables.</small></span></label>
+<label class="card"><input type="checkbox" id="iPro" checked><span><b>Procedimiento</b><small>Pasos, de punta a punta y en orden (si el tema los tiene).</small></span></label>
+</div>
+</div>
+</section>
+
+<section data-q="pulso">
+<h2>Datos del PULSO</h2>
+<label>Nombre del PULSO<small>PULSO + sector + título. Ej.: PULSO Post Venta Garantía</small></label>
+<input type="text" id="nombre">
+<label>Para qué existe<small>El problema que resuelve y cómo se hace hoy</small></label>
+<textarea id="paraQue"></textarea>
+<label>Regla<small>Una sola frase que ordena todo el PULSO</small></label>
+<textarea id="regla"></textarea>
+<div class="row2">
+<div><label>Responsable<small>El rol que lo ejecuta</small></label><input type="text" id="responsable"></div>
+<div><label>Aprobador<small>El rol que lo aprueba. Si no lo sabés, A definir</small></label><input type="text" id="aprobador"></div>
+</div>
+<label>Alcance<small>Sucursales, marcas y áreas que lo aplican</small></label>
+<textarea id="alcance"></textarea>
+<label>Lo que recibe el cliente<small>Qué recibe y en qué plazo. El cliente puede ser interno</small></label>
+<textarea id="clienteRecibe"></textarea>
+<details class="mas" id="dMas"><summary>Más datos del PULSO (opcionales)</summary>
+<label>Áreas que intervienen<small>Solo si son varias. Indicá qué rol conduce el caso de punta a punta</small></label>
+<textarea id="areas"></textarea>
+<label>Líder del caso<small>Quién conduce cada caso cuando intervienen varias áreas, designado por escrito</small></label>
+<textarea id="liderCaso"></textarea>
+<div class="row2">
+<div><label>Viene de<small>PULSO anterior, si lo hay</small></label><input type="text" id="viene"></div>
+<div><label>Alimenta a<small>PULSO siguiente, si lo hay</small></label><input type="text" id="alimenta"></div>
+</div>
+<div class="row2">
+<div><label>Fecha de vigencia<small>Desde cuándo se aplica</small></label><input type="text" id="vigencia"></div>
+<div><label>Material que existe hoy<small>Mails, planillas, instructivos (podés enviarlos aparte)</small></label><input type="text" id="material"></div>
+</div>
+</details>
+</section>
+
+<section data-q="pol">
+<h2>Política</h2>
+<label>Política<small>Los principios que orientan las decisiones y quién decide</small></label>
+<textarea id="politica"></textarea>
+</section>
+
+<section data-q="nor">
+<h2>Normas</h2>
+<p class="hint">Las reglas obligatorias y verificables, una por bloque, en una o dos frases.</p>
+<div id="listaBlo"></div>
+<button type="button" class="add" id="addBlo">+ Agregar norma</button>
+</section>
+
+<section data-q="pro">
+<h2>Procedimiento</h2>
+<p class="hint">Un paso por bloque, de punta a punta y en orden. Si el circuito tiene etapas consecutivas (por ejemplo recibir, cruzar, reclamar y pagar), escribí el nombre de la etapa en cada paso. Todo eso va en este mismo PULSO.</p>
+<div class="row2">
+<div><label>Empieza cuando<small>El hecho que lo dispara</small></label><textarea id="empieza"></textarea></div>
+<div><label>Termina cuando<small>El resultado que lo cierra</small></label><textarea id="termina"></textarea></div>
+</div>
+<label>Qué se necesita para empezar<small>Datos, documentos o autorizaciones obligatorios</small></label>
+<textarea id="necesario"></textarea>
+<h3>Pasos</h3>
+<div id="listaPasos"></div>
+<button type="button" class="add" id="addPaso">+ Agregar paso</button>
+<h3>Decisiones</h3>
+<p class="hint">Los puntos donde el camino se abre. Cada una lleva su Sí y su No.</p>
+<div id="listaDec"></div>
+<button type="button" class="add" id="addDec">+ Agregar decisión</button>
+<h3>Excepciones y devoluciones</h3>
+<p class="hint">Qué pasa ante un rechazo, un error, un dato que falta o un caso fuera de lo habitual.</p>
+<div id="listaExc"></div>
+<button type="button" class="add" id="addExc">+ Agregar excepción</button>
+<h3>Controles</h3>
+<p class="hint">Los puntos donde alguien verifica que se hizo bien.</p>
+<div id="listaCon"></div>
+<button type="button" class="add" id="addCon">+ Agregar control</button>
+<label>Recursos que se usan<small>Vehículo, equipo o espacio: quién lo deja en condiciones y quién lo devuelve</small></label>
+<textarea id="recursos"></textarea>
+</section>
+
+<section data-q="pulso">
+<h2>Lo que hace el colaborador</h2>
+<p class="hint">De acá sale el afiche, que lee el colaborador de pie en 30 segundos. Escribí solo su parte: una conducta por renglón, hasta seis, con un verbo cada una. Si el tema no tiene una parte para el colaborador, dejalo en blanco.</p>
+<textarea id="colabHace"></textarea>
+<label>Lo que nunca hacemos<small>De dos a cinco conductas, una por renglón</small></label>
+<textarea id="nunca" style="min-height:80px"></textarea>
+</section>
+
+<section data-q="pulso">
+<h2>Apartados</h2>
+<p class="hint">Un apartado es la misma promesa al cliente con otro canal, marca o sector. Vive dentro de este PULSO y no es un documento aparte. Si cambia el circuito, quién lo ejecuta o quién lo aprueba, es otro PULSO: anotalo en "Puntos en definición" del cierre. Si necesitás un instructivo o un afiche para clientes, marcalo arriba en "¿Qué querés desarrollar?".</p>
+<div id="listaApa"></div>
+<button type="button" class="add" id="addApa">+ Agregar apartado</button>
+</section>
+
+<section data-q="guia" id="sGuia">
+<h2>Guía rápida para el colaborador</h2>
+<p class="hint">Una hoja que el colaborador tiene a mano mientras trabaja. Va por etapas, de la primera a la última. En cada etapa escribí, uno por renglón, qué pregunta o verifica, qué hace y con qué autorización o en qué plazo avanza.</p>
+<div class="modelo"><b>Así se ve una etapa (modelo: Guía rápida del vendedor):</b><br>Etapa 1 · <b>Atender</b> · Consulta nueva<br>Qué preguntás: ¿Qué vehículo le interesa? · ¿Por qué canal prefiere que lo contactemos?<br>Qué hacés: registrá contacto, canal y hora de ingreso · verificá el stock<br>Con qué autorización avanza: no necesita autorización · primera respuesta en 1 hora hábil</div>
+<label>Título de la guía<small>Ej.: Guía rápida del vendedor · Comercial Autos</small></label>
+<input type="text" id="gTitulo">
+<label>Qué cubre<small>Desde dónde hasta dónde llega. Ej.: de la primera consulta al seguimiento posterior a la entrega</small></label>
+<input type="text" id="gCubre">
+<div class="row2">
+<div><label>Área o sector</label><input type="text" id="gArea"></div>
+<div><label>Responsable del contenido<small>Rol, no nombre</small></label><input type="text" id="gResp"></div>
+</div>
+<label>PULSO al que se vincula<small>Si no tiene, escribí Sin PULSO</small></label>
+<input type="text" id="gVinculo">
+<h3>Etapas</h3>
+<div id="listaEta"></div>
+<button type="button" class="add" id="addEta">+ Agregar etapa</button>
+<details class="mas" id="dCols"><summary>Cambiar los títulos de las columnas (opcional)</summary>
+<p class="hint">Por defecto la guía lleva estas tres columnas. Cambialas si tu tema lo pide.</p>
+<label>Columna 1</label><input type="text" id="gC1" value="Qué preguntás o verificás">
+<label>Columna 2</label><input type="text" id="gC2" value="Qué hacés (sistema o documento)">
+<label>Columna 3</label><input type="text" id="gC3" value="Con qué autorización o plazo avanza">
+</details>
+<label>Lo que siempre hacemos<small>Una o dos conductas que valen para todas las etapas</small></label>
+<textarea id="gSiempre"></textarea>
+<label>Lo que nunca hacemos<small>De una a cinco conductas, una por renglón</small></label>
+<textarea id="gNunca"></textarea>
+</section>
+
+<section data-q="pieza">
+<h2>Instructivo o afiche para clientes o colaboradores</h2>
+<p class="hint">Para una tarea puntual que hay que explicar (cómo hacer un trámite, qué documentación traer, cómo cargar un dato), o para un aviso que se exhibe o se envía a los clientes. Una sola idea por pieza. Si necesitás más de una, agregá otra. Nosotros armamos el diseño con lo que escribas acá.</p>
+<div class="nota">Si es para clientes, escribí como si le hablaras de usted y sin palabras internas del Grupo (por ejemplo, sin "PULSO" ni nombres de áreas que el cliente no conoce). Si es para colaboradores, escribí de vos.</div>
+<div id="listaPie"></div>
+<button type="button" class="add" id="addPie">+ Agregar instructivo o afiche</button>
+</section>
+
+<section data-q="pulso">
+<h2>Cierre</h2>
+<label>Cómo se verifica que se cumple<small>Qué se mira, quién lo mira y cada cuánto</small></label>
+<textarea id="verifica"></textarea>
+<label>Qué pasa si no se cumple<small>Si no está definido, escribí A definir</small></label>
+<textarea id="noCumple"></textarea>
+<label>Rol del líder<small>Qué hace para que se cumpla en sus equipos y sucursales</small></label>
+<textarea id="rolLider"></textarea>
+<label>Cómo se sabe si salió bien<small>Opcional. Los indicadores se definen más adelante</small></label>
+<textarea id="indicadores"></textarea>
+<label>Puntos en definición<small>Lo que todavía no está resuelto. Los vamos a dejar a la vista en el documento</small></label>
+<textarea id="puntosDef"></textarea>
+</section>
+
+<section id="sQuien">
+<h2>Quién lo completa</h2>
+<label>Tu rol<small>Ej.: Jefe de Post Venta. Rol, no nombre</small></label>
+<input type="text" id="completaRol">
+<label>¿Lo revisó el líder del área?</label>
+<div class="radios">
+<label><input type="radio" name="rev" value="Sí"> Sí</label>
+<label><input type="radio" name="rev" value="No, es una propuesta"> No, es una propuesta</label>
+</div>
+</section>
+</div>
+
+<div class="bar">
+<span id="estado">Borrador guardado en este equipo</span>
+<button type="button" class="btn-sec" id="btnDesc">Descargar copia</button>
+<button type="button" class="btn-send" id="btnEnv">Enviar a Calidad</button>
+</div>
+
+<script>
+var ENDPOINT='https://script.google.com/macros/s/AKfycbyzhgvRR8SHblNpAsZYh9G2zVkkek_unt3nTb_Ag6zRONeKNk7v3aS5ocQPMUByugZw/exec';
+var KEY='pulso-borrador-grupo-silva-v3';
+var $=function(id){return document.getElementById(id)};
+var CAMPOS=['nombre','alcance','responsable','aprobador','areas','liderCaso','clienteRecibe','paraQue','viene','alimenta','vigencia','material','regla','politica','empieza','termina','necesario','recursos','colabHace','nunca','verifica','noCumple','rolLider','indicadores','puntosDef','completaRol'];
+var GCAMPOS=['gTitulo','gCubre','gArea','gResp','gVinculo','gC1','gC2','gC3','gSiempre','gNunca'];
+var TOGGLES=['qPulso','qGuia','qPieza','iPol','iNor','iPro'];
+var enviando=false;
+
+/* listas dinámicas */
+var DEF={
+ paso:{cont:'listaPasos',campos:[['etapa','Etapa (si el procedimiento tiene varias)','text'],['que','Qué se hace','area'],['quien','Quién (rol)','text'],['plazo','Plazo','text'],['registro','Registro o sistema','text']],extra:'afiche'},
+ dec:{cont:'listaDec',campos:[['despues','Después del paso N.°','text'],['pregunta','Pregunta','text'],['si','Si es Sí','area'],['no','Si es No','area']]},
+ exc:{cont:'listaExc',campos:[['situacion','Situación','area'],['queSeHace','Qué se hace','area'],['autoriza','Quién autoriza (rol)','text']]},
+ blo:{cont:'listaBlo',campos:[['titulo','Tema','text'],['exige','Qué se exige','area']]},
+ con:{cont:'listaCon',campos:[['que','Qué se controla','area'],['quien','Quién (rol)','text'],['cuando','Cuándo','text'],['registro','Dónde queda registrado','text']]},
+ pie:{cont:'listaPie',campos:[
+  ['tipo','Qué es','sel',['Instructivo (explica una tarea, una o dos hojas)','Afiche (una hoja para exhibir o enviar)']],
+  ['paraQuien','Para quién es','sel',['Clientes','Colaboradores']],
+  ['titulo','Título','text'],
+  ['areaSector','Área o sector','text'],
+  ['tema','Tema: de qué trata, en una frase','text'],
+  ['vinculo','PULSO al que se vincula (si no tiene, escribí Sin PULSO)','text'],
+  ['responsableContenido','Responsable del contenido (rol)','text'],
+  ['idea','La idea: qué tiene que saber o hacer la persona, en una frase','area'],
+  ['primero','Lo que necesita saber o tener primero (datos, documentación, requisitos)','area'],
+  ['pasos','Pasos: uno por renglón, cada uno con un verbo (Presentá, Completá, Pagá...)','area'],
+  ['plazos','Plazos, costos o fechas que tiene que conocer','area'],
+  ['importante','Lo importante que no puede faltar, o lo que no debe hacer','area'],
+  ['consulta','Dónde consulta o con quién habla si tiene dudas','text']
+ ]},
+ apa:{cont:'listaApa',campos:[['nombre','Nombre del apartado (ej.: Seguro Movilidad)','text'],['cambia','En qué cambia: canal, marca o sector','area'],['pasos','Pasos propios, si los tiene','area']],extra:'propio'},
+ eta:{cont:'listaEta',campos:[['nombre','Nombre de la etapa, con un verbo (ej.: Atender, Presupuestar, Cerrar)','text'],['subtitulo','Subtítulo (opcional, ej.: Consulta nueva)','text'],['c1','Qué preguntás o verificás (uno por renglón)','area'],['c2','Qué hacés: sistema o documento (uno por renglón)','area'],['c3','Con qué autorización o plazo avanza (uno por renglón)','area']]}
+};
+var EXTRA={afiche:'Lo hace el colaborador (va al afiche)',propio:'Tiene un circuito propio (lleva su propio flujograma)'};
+function agregar(k,vals){
+ var d=DEF[k],c=$(d.cont),n=c.children.length+1;
+ var el=document.createElement('div');el.className='item';el.dataset.k=k;
+ var h='<div class="top"><span class="num">'+n+'</span><button type="button" class="quit">Quitar</button></div>';
+ d.campos.forEach(function(x){h+='<label>'+x[1]+'</label>';
+  if(x[2]==='area')h+='<textarea data-f="'+x[0]+'"></textarea>';
+  else if(x[2]==='sel')h+='<select data-f="'+x[0]+'"><option value="">Elegí una opción</option>'+x[3].map(function(o){return '<option>'+o+'</option>'}).join('')+'</select>';
+  else h+='<input type="text" data-f="'+x[0]+'">'});
+ if(d.extra)h+='<label class="chk"><input type="checkbox" data-f="'+d.extra+'"> '+EXTRA[d.extra]+'</label>';
+ el.innerHTML=h;c.appendChild(el);
+ if(vals){el.querySelectorAll('[data-f]').forEach(function(i){var v=vals[i.dataset.f];if(i.type==='checkbox')i.checked=!!v;else i.value=v||''})}
+ el.querySelector('.quit').onclick=function(){el.remove();renum(k);guardar()};
+ el.querySelectorAll('textarea').forEach(autogrow);
+ return el;
+}
+function renum(k){Array.prototype.forEach.call($(DEF[k].cont).children,function(e,i){e.querySelector('.num').textContent=i+1})}
+$('addPaso').onclick=function(){agregar('paso');guardar()};
+$('addDec').onclick=function(){agregar('dec');guardar()};
+$('addExc').onclick=function(){agregar('exc');guardar()};
+$('addBlo').onclick=function(){agregar('blo');guardar()};
+$('addCon').onclick=function(){agregar('con');guardar()};
+$('addApa').onclick=function(){agregar('apa');guardar()};
+$('addPie').onclick=function(){agregar('pie');guardar()};
+$('addEta').onclick=function(){agregar('eta');guardar()};
+
+function autogrow(t){var f=function(){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};t.addEventListener('input',f);setTimeout(f,0)}
+document.querySelectorAll('textarea').forEach(autogrow);
+
+/* qué se muestra según lo que se quiere desarrollar */
+function aplicarVis(){
+ var q={pulso:$('qPulso').checked,guia:$('qGuia').checked,pieza:$('qPieza').checked};
+ var inc={pol:$('iPol').checked,nor:$('iNor').checked,pro:$('iPro').checked};
+ document.querySelectorAll('section[data-q]').forEach(function(s){
+  var k=s.dataset.q;
+  s.hidden=!((k==='pol'||k==='nor'||k==='pro')?(q.pulso&&inc[k]):q[k]);
+ });
+ $('bInc').hidden=!q.pulso;
+ document.querySelectorAll('section[data-q]:not([hidden]) textarea').forEach(function(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'});
+}
+TOGGLES.forEach(function(id){$(id).addEventListener('change',aplicarVis)});
+function act(id){var s=$(id).closest('section');return !!s&&!s.hidden}
+function actLista(k){var s=$(DEF[k].cont).closest('section');return !s.hidden}
+
+/* recolectar */
+function lista(k){if(!actLista(k))return [];return Array.prototype.map.call($(DEF[k].cont).children,function(e,i){var o={n:i+1};e.querySelectorAll('[data-f]').forEach(function(x){o[x.dataset.f]=x.type==='checkbox'?x.checked:x.value.trim()});return o}).filter(function(o){return Object.keys(o).some(function(f){return f!=='n'&&o[f]!==false&&o[f]!==''})})}
+function lineas(v){return String(v||'').split('\n').map(function(s){return s.trim()}).filter(Boolean)}
+/* El tipo se deduce de lo que contiene el documento (instrucción v6.3) */
+function deducirTipo(o){
+ if(o.queDesarrolla.pulso){
+  if(o.pasos.length)return{tipo:'Procedimiento',tipoDocumento:'Procedimiento (incluye política y normas)'};
+  if(o.politica)return{tipo:'Política',tipoDocumento:'Política y normas'};
+  if(o.bloques.length)return{tipo:'Norma',tipoDocumento:'Norma'};
+ }
+ if(o.guiaRapida&&!o.queDesarrolla.pulso)return{tipo:'Pieza',tipoDocumento:'Guía rápida'};
+ if(o.piezas.length)return{tipo:'Pieza',tipoDocumento:o.piezas[0].tipo||'Instructivo o afiche'};
+ return{tipo:'',tipoDocumento:''};
+}
+function recolectarGuia(){
+ if(!act('gTitulo'))return null;
+ var g={titulo:$('gTitulo').value.trim(),cubre:$('gCubre').value.trim(),area:$('gArea').value.trim(),responsable:$('gResp').value.trim(),vinculo:$('gVinculo').value.trim(),paraQuien:'Colaboradores',
+  columnas:[$('gC1').value.trim(),$('gC2').value.trim(),$('gC3').value.trim()],
+  etapas:lista('eta'),siempre:lineas($('gSiempre').value),nunca:lineas($('gNunca').value)};
+ g.etapas.forEach(function(e){e.c1=lineas(e.c1);e.c2=lineas(e.c2);e.c3=lineas(e.c3)});
+ var hay=g.titulo||g.cubre||g.area||g.responsable||g.vinculo||g.etapas.length||g.siempre.length||g.nunca.length;
+ return hay?g:null;
+}
+function recolectar(){
+ var o={plantilla:'formulario-pulso-v3'};
+ o.queDesarrolla={pulso:$('qPulso').checked,guiaRapida:$('qGuia').checked,instructivoAfiche:$('qPieza').checked};
+ o.queDesarrolla.guia=o.queDesarrolla.guiaRapida;o.queDesarrolla.pieza=o.queDesarrolla.instructivoAfiche;
+ o.incluye=o.queDesarrolla.pulso?{politica:$('iPol').checked,normas:$('iNor').checked,procedimiento:$('iPro').checked}:{politica:false,normas:false,procedimiento:false};
+ CAMPOS.forEach(function(c){o[c]=act(c)?$(c).value.trim():''});
+ o.nunca=act('nunca')?lineas($('nunca').value):[];
+ var r=document.querySelector('input[name=rev]:checked');o.revisadoPorLider=r?r.value:'';
+ o.pasos=lista('paso');o.bloques=lista('blo');o.decisiones=lista('dec');o.excepciones=lista('exc');o.controles=lista('con');o.apartados=lista('apa');o.piezas=lista('pie').map(function(p){p.tipo=(p.tipo||'').split(' (')[0];return p});
+ o.guiaRapida=recolectarGuia();
+ var t=deducirTipo(o);o.tipo=t.tipo;o.tipoDocumento=t.tipoDocumento;
+ if(!o.nombre&&!o.queDesarrolla.pulso){
+  if(o.guiaRapida&&o.guiaRapida.titulo)o.nombre=/^gu[ií]a/i.test(o.guiaRapida.titulo)?o.guiaRapida.titulo:'Guía rápida '+o.guiaRapida.titulo;
+  else if(o.piezas.length&&o.piezas[0].titulo)o.nombre=(o.piezas[0].tipo||'Pieza')+' '+o.piezas[0].titulo;
+ }
+ return o;
+}
+
+/* guardado local */
+var tm=null;
+function guardar(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(recolectarCrudo()));$('estado').textContent='Borrador guardado en este equipo'}catch(e){$('estado').textContent='Este navegador no guarda borradores: descargá una copia antes de cerrar'}},400)}
+var LISTAS=['paso','dec','exc','con','blo','apa','pie','eta'];
+function recolectarCrudo(){var o={campos:{},guia:{},tog:{}};CAMPOS.forEach(function(c){o.campos[c]=$(c).value});GCAMPOS.forEach(function(c){o.guia[c]=$(c).value});TOGGLES.forEach(function(c){o.tog[c]=$(c).checked});var r=document.querySelector('input[name=rev]:checked');o.rev=r?r.value:'';
+ LISTAS.forEach(function(k){o[k]=Array.prototype.map.call($(DEF[k].cont).children,function(e){var v={};e.querySelectorAll('[data-f]').forEach(function(x){v[x.dataset.f]=x.type==='checkbox'?x.checked:x.value});return v})});return o}
+function restaurar(){
+ var s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ if(!s){agregar('blo');agregar('paso');agregar('eta');aplicarVis();return}
+ CAMPOS.forEach(function(c){if(s.campos&&s.campos[c]!=null)$(c).value=s.campos[c]});
+ GCAMPOS.forEach(function(c){if(s.guia&&s.guia[c]!=null&&s.guia[c]!=='')$(c).value=s.guia[c]});
+ TOGGLES.forEach(function(c){if(s.tog&&s.tog[c]!=null)$(c).checked=!!s.tog[c]});
+ if(s.rev){var r=document.querySelector('input[name=rev][value="'+s.rev+'"]');if(r)r.checked=true}
+ LISTAS.forEach(function(k){(s[k]||[]).forEach(function(v){agregar(k,v)})});
+ if(!$('listaPasos').children.length)agregar('paso');
+ if(!$('listaBlo').children.length)agregar('blo');
+ if(!$('listaEta').children.length)agregar('eta');
+ if(['areas','liderCaso','viene','alimenta','vigencia','material'].some(function(c){return $(c).value}))$('dMas').open=true;
+ aplicarVis();
+}
+document.addEventListener('input',guardar);document.addEventListener('change',guardar);
+
+/* control: todo es aviso, nada impide enviar */
+function controlar(o){
+ var aviso=[],q=o.queDesarrolla;
+ if(!q.pulso&&!q.guiaRapida&&!q.instructivoAfiche){aviso.push('No marcaste qué querés desarrollar. Marcá arriba un PULSO, una guía rápida o un instructivo o afiche.');}
+ if(!o.completaRol)aviso.push('Falta tu rol en "Quién lo completa".');
+ if(q.pulso){
+  if(!o.nombre)aviso.push('Falta el nombre del PULSO.');
+  if(!o.responsable)aviso.push('Falta el responsable.');
+  if(!o.clienteRecibe)aviso.push('Falta lo que recibe el cliente.');
+  if(!o.incluye.politica&&!o.incluye.normas&&!o.incluye.procedimiento)aviso.push('Marcá qué incluye tu PULSO: política, normas o procedimiento.');
+  else if(!o.politica&&!o.bloques.length&&!o.pasos.length)aviso.push('Todavía no cargaste política, normas ni pasos: tu tema necesita al menos uno.');
+  o.pasos.forEach(function(p){if(!p.que)aviso.push('El paso '+p.n+' no dice qué se hace.');else if(!p.quien)aviso.push('El paso '+p.n+' no dice quién lo hace.')});
+  o.decisiones.forEach(function(d){if(!d.si||!d.no)aviso.push('La decisión '+d.n+' necesita su Sí y su No.')});
+  if(o.pasos.length&&!o.pasos.some(function(p){return p.afiche})&&!o.colabHace)aviso.push('No marcaste ningún paso del colaborador ni escribiste su parte. Si el colaborador no tiene una parte, está bien.');
+  o.apartados.forEach(function(a){if(!a.nombre)aviso.push('El apartado '+a.n+' no tiene nombre.')});
+  if(o.politica||o.bloques.length||o.pasos.length){
+   if(!o.regla)aviso.push('Falta la regla que ordena el PULSO.');
+   if(o.nunca.length<2)aviso.push('Lo que nunca hacemos pide de dos a cinco conductas.');
+  }
+ }
+ if(q.guiaRapida){
+  var g=o.guiaRapida;
+  if(!g)aviso.push('Marcaste la guía rápida pero todavía no escribiste nada en ella.');
+  else{
+   if(!g.titulo)aviso.push('Guía rápida: falta el título.');
+   if(!g.vinculo)aviso.push('Guía rápida: falta decir a qué PULSO se vincula, o escribir Sin PULSO.');
+   if(!g.etapas.length)aviso.push('Guía rápida: falta al menos una etapa.');
+   g.etapas.forEach(function(e){
+    if(!e.nombre)aviso.push('Guía rápida, etapa '+e.n+': falta el nombre.');
+    if(!e.c2.length)aviso.push('Guía rápida, etapa '+e.n+': falta qué hace el colaborador.');
+   });
+  }
+ }
+ o.piezas.forEach(function(p){
+  var t='La pieza '+p.n+': ';
+  if(!p.tipo)aviso.push(t+'falta elegir si es un instructivo o un afiche.');
+  if(!p.paraQuien)aviso.push(t+'falta indicar para quién es (clientes o colaboradores).');
+  if(!p.titulo)aviso.push(t+'falta el título.');
+  if(!p.idea)aviso.push(t+'falta la idea, en una frase.');
+  if(p.tipo==='Instructivo'&&!p.pasos)aviso.push(t+'un instructivo necesita sus pasos.');
+  if(!p.vinculo)aviso.push(t+'falta decir a qué PULSO se vincula, o escribir Sin PULSO.');
+ });
+ return aviso;
+}
+function vacio(o){return !CAMPOS.some(function(c){return c==='nunca'?o.nunca.length:o[c]})&&!o.pasos.length&&!o.bloques.length&&!o.decisiones.length&&!o.excepciones.length&&!o.controles.length&&!o.apartados.length&&!o.piezas.length&&!o.guiaRapida}
+function lis(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+function paneles(err,aviso){
+ $('pErr').classList.toggle('on',!!err.length);$('pErr').innerHTML=err.length?'<b>No se pudo enviar:</b>'+lis(err):'';
+ $('pWarn').classList.toggle('on',!!aviso.length);$('pWarn').innerHTML=aviso.length?'<b>Quedó pendiente. Podés enviarlo así y Calidad lo completa con vos:</b>'+lis(aviso):'';
+ $('pOk').classList.remove('on');
+}
+
+/* descargar */
+function nombreArchivo(o){return ('BORRADOR - '+(o.nombre||'PULSO sin nombre')).replace(/[\\/:*?"<>|]/g,'').slice(0,120)+'.json'}
+function descargar(o){var b=new Blob([JSON.stringify(o,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombreArchivo(o);document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+$('btnDesc').onclick=function(){descargar(recolectar());$('estado').textContent='Copia descargada'};
+
+/* enviar */
+function libre(){enviando=false;$('btnEnv').disabled=false;$('btnEnv').textContent='Enviar a Calidad'}
+$('btnEnv').onclick=function(){
+ if(enviando)return;
+ var o=recolectar(),av=controlar(o);paneles([],av);
+ if(vacio(o)){paneles(['Todavía no escribiste nada. Completá lo que puedas y volvé a tocar Enviar.'],[]);window.scrollTo({top:0,behavior:'smooth'});return}
+ if(av.length&&!confirm('Hay datos pendientes. Podés enviarlo así y Calidad lo completa con vos. ¿Enviar ahora?'))return;
+ enviando=true;$('btnEnv').disabled=true;$('btnEnv').textContent='Enviando…';
+ if(typeof google==='undefined'||!google.script){
+  postear(o,
+   function(res){libre();try{localStorage.removeItem(KEY)}catch(e){};mostrarOtro('Listo, Calidad recibió tu borrador ('+res.archivo+'). Te va a consultar lo que falte.')},
+   function(m){libre();fallo(o,m)},
+   function(){libre();dudoso(o)});
+  return}
+ google.script.run.withSuccessHandler(function(res){
+  libre();
+  if(res&&res.ok){try{localStorage.removeItem(KEY)}catch(e){};mostrarOtro('Listo, Calidad recibió tu borrador ('+res.archivo+'). Te va a consultar lo que falte.')}
+  else{fallo(o,res&&res.error)}
+ }).withFailureHandler(function(e){libre();fallo(o,e&&e.message)}).guardarBorrador(JSON.stringify(o));
+};
+
+/* envío desde una página alojada fuera de Google: se lee la respuesta para confirmar que llegó */
+function postear(o,ok,ko,duda){
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})
+ .then(function(r){return r.json()})
+ .then(function(res){if(res&&res.ok)ok(res);else ko(res&&res.error)},function(){duda()});
+}
+function dudoso(o){descargar(o);$('pWarn').classList.add('on');$('pWarn').innerHTML='<b>No pudimos confirmar que Calidad lo recibió.</b> Se descargó una copia: mandásela a Calidad por mail o WhatsApp para estar seguros. Tu borrador sigue guardado en este equipo.'}
+function fallo(o,m){descargar(o);$('pErr').classList.add('on');$('pErr').innerHTML='<b>No se pudo enviar.</b> Se descargó una copia: mandásela a Calidad por mail o WhatsApp.'+(m?'<br><small>'+String(m).replace(/</g,'&lt;')+'</small>':'')}
+function mostrarOtro(t){var p=$('pOk');p.classList.add('on');p.textContent=t+' ';var b=document.createElement('button');b.type='button';b.textContent='Desarrollar otro (formulario en blanco)';b.style.cssText='margin-top:8px;display:block;padding:9px 14px;border:0;border-radius:8px;background:#202F57;color:#fff;font-weight:700;cursor:pointer';b.onclick=function(){try{localStorage.removeItem(KEY)}catch(e){};location.reload()};p.appendChild(b);window.scrollTo({top:0,behavior:'smooth'})}
+
+/* subir un Word en lugar de completar los casilleros */
+var MAX_MB=7;
+function panelArch(clase,html){var p=$('pArch');p.className='panel on '+clase;p.innerHTML=html}
+$('archivo').addEventListener('change',function(){
+ var f=this.files[0];$('pArch').className='panel';
+ $('archInfo').textContent=f?f.name+' · '+(f.size/1048576).toFixed(1).replace('.',',')+' MB':'';
+});
+function leerBase64(f){return new Promise(function(ok,ko){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=function(){ko(new Error('No se pudo leer el archivo'))};r.readAsDataURL(f)})}
+$('btnArch').onclick=function(){
+ if(enviando)return;
+ var f=$('archivo').files[0];
+ if(!f){panelArch('err','Elegí primero tu archivo Word.');return}
+ if(!/\.docx?$/i.test(f.name)){panelArch('err','El archivo tiene que ser un Word (.doc o .docx).');return}
+ if(f.size>MAX_MB*1048576){panelArch('err','El archivo pesa más de '+MAX_MB+' MB. Probá sacarle imágenes o mandáselo a Calidad por mail.');return}
+ enviando=true;$('btnArch').disabled=true;$('btnArch').textContent='Enviando…';
+ var fin=function(){enviando=false;$('btnArch').disabled=false;$('btnArch').textContent='Enviar el Word a Calidad'};
+ leerBase64(f).then(function(b64){
+  var o={plantilla:'formulario-pulso-v3',tipoEnvio:'archivo',archivoNombre:f.name,archivoTipo:f.type||'',archivoBase64:b64,completaRol:$('archRol').value.trim(),nombre:$('archTema').value.trim()};
+  var ok=function(){fin();$('archivo').value='';$('archInfo').textContent='';panelArch('good','Listo, se envió tu archivo a Calidad. Te va a consultar lo que falte.')};
+  var ko=function(m){fin();panelArch('err','<b>No se pudo enviar.</b> Mandale el archivo a Calidad por mail o WhatsApp.'+(m?'<br><small>'+String(m).replace(/</g,'&lt;')+'</small>':''))};
+  if(typeof google==='undefined'||!google.script){
+   postear(o,function(){ok()},function(m){ko(m)},function(){fin();panelArch('warn','<b>No pudimos confirmar que llegó.</b> Mandale el archivo a Calidad por mail o WhatsApp para estar seguros.')});
+   return}
+  google.script.run.withSuccessHandler(function(res){if(res&&res.ok)ok();else ko(res&&res.error)}).withFailureHandler(function(e){ko(e&&e.message)}).guardarBorrador(JSON.stringify(o));
+ }).catch(function(e){fin();panelArch('err',e.message)});
+};
+
+restaurar();
+</script>
+</body>
+</html>
