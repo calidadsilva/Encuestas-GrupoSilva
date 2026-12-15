@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Reclamos, quejas y sugerencias · Grupo Silva</title>
+<style>
+:root{--azul:#202F57;--rojo:#BE1622;--amarillo:#FEC800;--bor:#cfd6e6}*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 Lato,Arial,sans-serif;background:#f4f6fa;color:#1b2438;-webkit-text-size-adjust:100%}
+header{background:#fff;padding:16px 20px 14px;text-align:center;border-bottom:6px solid var(--amarillo)}header img{width:min(220px,60%);height:auto;display:block;margin:0 auto 8px}
+header h1{margin:0;font-size:20px;color:var(--azul)}header p{margin:4px 0 0;color:#667089;font-size:15px}
+main{max-width:560px;margin:auto;padding:14px}.card{background:#fff;border:1px solid var(--bor);border-radius:14px;padding:18px}
+label{display:block;font-weight:700;margin:16px 0 6px}label:first-child{margin-top:0}label small{font-weight:400;color:#667089}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;padding:13px;border:1px solid var(--bor);border-radius:10px;background:#fff;color:#1b2438;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#667089 50%),linear-gradient(135deg,#667089 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+textarea{min-height:150px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid var(--amarillo);border-color:var(--azul)}
+.aviso{background:#f8f9fd;border:1px solid var(--bor);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:18px}.aviso p{margin:6px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--azul);padding:4px 0}.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:14px 0 4px}.chk input{margin-top:3px;width:24px;height:24px;flex:none}
+button{background:var(--azul);color:#fff;border:0;border-radius:12px;padding:16px 22px;font:inherit;font-weight:700;width:100%;cursor:pointer;margin-top:14px;font-size:18px}button:disabled{opacity:.5;cursor:wait}
+.er{background:#fde3e5;color:#9e0f1b;padding:12px;border-radius:10px;font-weight:700;margin-top:12px}.ok{text-align:center;padding:26px 18px}.ok .n{font-size:28px;font-weight:800;color:var(--azul);margin:8px 0}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}.req{color:var(--rojo)}footer{text-align:center;color:#667089;font-size:13px;padding:10px 20px 28px}
+@media(min-width:600px){body{font-size:16px}}
+</style></head><body>
+<header><img src="data:image/png;base64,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" alt="Grupo Silva"><h1>Reclamos, quejas y sugerencias</h1><p>Contanos qué pasó. Te respondemos.</p></header>
+<main><div id="app">
+<form id="f" class="card" novalidate>
+ <label for="desc">Tu descargo <span class="req">*</span><br><small>Contanos con tus palabras qué pasó, dónde y cuándo.</small></label>
+ <textarea id="desc" maxlength="3000"></textarea>
+ <div id="wsuc" style="display:none"><label for="sucursal">Sucursal <span class="req">*</span></label><select id="sucursal"></select></div>
+ <label for="comp">Número de factura <small>(opcional, está en tu ticket)</small></label><input type="text" id="comp" maxlength="60" inputmode="text" autocomplete="off">
+ <label for="nombre">Tu nombre <span class="req">*</span></label><input type="text" id="nombre" maxlength="120" autocomplete="name">
+ <label for="tel">Teléfono o WhatsApp <span class="req">*</span></label><input type="tel" id="tel" maxlength="40" autocomplete="tel" inputmode="tel">
+ <label for="mail">Correo electrónico <span class="req">*</span></label><input type="email" id="mail" maxlength="120" autocomplete="email" inputmode="email">
+ <div class="hp"><label>No completar<input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
+ <div class="aviso"><p>Usamos tus datos <b>solo</b> para registrar, resolver y responder tu caso y mejorar nuestro servicio. No los usamos para publicidad ni los cedemos a terceros.</p>
+  <p><b>Responsable de la base de datos:</b> <span id="resp">Grupo Silva</span>. <b>Para ejercer tus derechos:</b> <span id="der">escribinos a Calidad de Grupo Silva</span>.</p>
+  <details><summary>Ver el aviso completo de privacidad</summary>
+   <p><b>Finalidad.</b> Gestionar reclamos, quejas y sugerencias, contactarte para resolverlos y medir la calidad de nuestro servicio.</p>
+   <p><b>Datos que pedimos.</b> Descargo, nombre, teléfono y correo (necesarios para responderte), la sucursal si corresponde, y de forma opcional el número de factura. Te pedimos no incluir datos sensibles como salud, religión o ideas políticas.</p>
+   <p><b>Conservación.</b> Guardamos el caso mientras dure su gestión y el tiempo necesario para cumplir obligaciones legales y de mejora del servicio. Después se eliminan o se anonimizan.</p>
+   <p><b>Tus derechos.</b> Podés acceder a tus datos, rectificarlos, actualizarlos y pedir su supresión escribiendo al correo indicado. El acceso es gratuito a intervalos no inferiores a seis meses, salvo interés legítimo (art. 14 de la Ley 25.326).</p>
+   <p><b>Órgano de control.</b> La Agencia de Acceso a la Información Pública (AAIP) es el órgano de control de la Ley 25.326 y atiende las denuncias y reclamos de quienes consideren afectados sus derechos.</p>
+   <p><b>Consentimiento.</b> Es voluntario y podés retirarlo cuando quieras escribiendo al mismo correo.</p></details></div>
+ <label class="chk"><input type="checkbox" id="cons"><span>Soy mayor de 18 años, leí el aviso de privacidad y <b>acepto</b> que Grupo Silva use mis datos para gestionar mi caso. <span class="req">*</span></span></label>
+ <button type="submit" id="env">Enviar</button><div id="err" role="alert"></div>
+</form></div></main><footer>Grupo Silva · Calidad y Mejora Continua</footer>
+<script>
+// Dirección del web app público de Apps Script (termina en /exec).
+var APPS_URL="https://script.google.com/macros/s/AKfycbyu3hwxYXw0Mj1iET2FmUVYSTQg21fkoCLJ4dl4buoj5CHpeUXl0sviKB4XgiKBMMhp/exec";
+var CFG={sucursales:[],version_aviso:"v1"};
+var t0=Date.now(),CLAVE=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()).replace(/-/g,"").slice(0,32);
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pintar(){$('wsuc').style.display=CFG.sucursales.length?'':'none';$('sucursal').innerHTML='<option value="">Elegí una opción</option>'+CFG.sucursales.map(function(x){return'<option>'+esc(x)+'</option>'}).join('');
+ var s=new URLSearchParams(location.search).get('s');if(s&&CFG.sucursales.indexOf(s)>=0)$('sucursal').value=s;
+ if(CFG.responsable_datos)$('resp').textContent=CFG.responsable_datos;if(CFG.email_derechos)$('der').textContent='escribí a '+CFG.email_derechos}
+pintar();
+if(APPS_URL.indexOf('http')===0)fetch(APPS_URL+'?accion=config').then(function(r){return r.json()}).then(function(c){if(c&&c.ok){CFG.sucursales=c.sucursales||[];CFG.version_aviso=c.version_aviso||'v1';CFG.responsable_datos=c.responsable_datos;CFG.email_derechos=c.email_derechos;pintar()}}).catch(function(){});
+function error(m){$('err').innerHTML='<div class="er">'+esc(m)+'</div>';$('err').scrollIntoView({behavior:'smooth',block:'center'})}
+$('f').onsubmit=function(e){e.preventDefault();$('err').innerHTML='';
+ if($('desc').value.trim().length<10)return error('Contanos un poco más de lo que pasó.');
+ if(CFG.sucursales.length&&!$('sucursal').value)return error('Elegí la sucursal.');
+ if(!$('nombre').value.trim())return error('Escribí tu nombre.');
+ if(!$('tel').value.trim())return error('Dejanos un teléfono para contactarte.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('mail').value.trim()))return error('Escribí un correo válido para contactarte.');
+ if(!$('cons').checked)return error('Para enviar tu caso tenés que aceptar el aviso de privacidad.');
+ if(APPS_URL.indexOf('http')!==0)return error('El formulario todavía no está conectado. Avisale a Calidad.');
+ var b=$('env');b.disabled=true;b.textContent='Enviando…';
+ var d={accion:'nuevo',sucursal:CFG.sucursales.length?$('sucursal').value:'',descripcion:$('desc').value,comprobante:$('comp').value,nombre:$('nombre').value,telefono:$('tel').value,email:$('mail').value,mayor:true,consentimiento:true,version_aviso:CFG.version_aviso,web:$('web').value,t:Date.now()-t0,clave:CLAVE};
+ fetch(APPS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+  if(!r.ok){b.disabled=false;b.textContent='Enviar';return error(r.error||'No pudimos enviar tu caso.')}
+  $('app').innerHTML='<div class="card ok"><h2>Recibimos tu mensaje</h2><p>Tu número de caso es</p><div class="n">'+esc(r.id)+'</div><p>Lo vamos a derivar al área que corresponde y nos vamos a comunicar con vos. Guardá este número por si necesitás consultarlo.</p></div>'}).catch(function(){b.disabled=false;b.textContent='Enviar';error('No pudimos enviar tu caso. Revisá tu conexión y probá de nuevo; no se duplica si se envía dos veces.')})};
+</script></body></html>
