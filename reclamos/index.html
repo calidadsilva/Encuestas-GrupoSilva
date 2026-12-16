@@ -24,7 +24,6 @@ button{background:var(--azul);color:#fff;border:0;border-radius:12px;padding:16p
  <label for="desc">Tu descargo <span class="req">*</span><br><small>Contanos con tus palabras qué pasó, dónde y cuándo.</small></label>
  <textarea id="desc" maxlength="3000"></textarea>
  <div id="wsuc" style="display:none"><label for="sucursal">Sucursal <span class="req">*</span></label><select id="sucursal"></select></div>
- <label for="comp">Número de factura <small>(opcional, está en tu ticket)</small></label><input type="text" id="comp" maxlength="60" inputmode="text" autocomplete="off">
  <label for="nombre">Tu nombre <span class="req">*</span></label><input type="text" id="nombre" maxlength="120" autocomplete="name">
  <label for="tel">Teléfono o WhatsApp <span class="req">*</span></label><input type="tel" id="tel" maxlength="40" autocomplete="tel" inputmode="tel">
  <label for="mail">Correo electrónico <span class="req">*</span></label><input type="email" id="mail" maxlength="120" autocomplete="email" inputmode="email">
@@ -33,7 +32,7 @@ button{background:var(--azul);color:#fff;border:0;border-radius:12px;padding:16p
   <p><b>Responsable de la base de datos:</b> <span id="resp">Grupo Silva</span>. <b>Para ejercer tus derechos:</b> <span id="der">escribinos a Calidad de Grupo Silva</span>.</p>
   <details><summary>Ver el aviso completo de privacidad</summary>
    <p><b>Finalidad.</b> Gestionar reclamos, quejas y sugerencias, contactarte para resolverlos y medir la calidad de nuestro servicio.</p>
-   <p><b>Datos que pedimos.</b> Descargo, nombre, teléfono y correo (necesarios para responderte), la sucursal si corresponde, y de forma opcional el número de factura. Te pedimos no incluir datos sensibles como salud, religión o ideas políticas.</p>
+   <p><b>Datos que pedimos.</b> Descargo, nombre, teléfono y correo (necesarios para responderte) y la sucursal si corresponde. Te pedimos no incluir datos sensibles como salud, religión o ideas políticas.</p>
    <p><b>Conservación.</b> Guardamos el caso mientras dure su gestión y el tiempo necesario para cumplir obligaciones legales y de mejora del servicio. Después se eliminan o se anonimizan.</p>
    <p><b>Tus derechos.</b> Podés acceder a tus datos, rectificarlos, actualizarlos y pedir su supresión escribiendo al correo indicado. El acceso es gratuito a intervalos no inferiores a seis meses, salvo interés legítimo (art. 14 de la Ley 25.326).</p>
    <p><b>Órgano de control.</b> La Agencia de Acceso a la Información Pública (AAIP) es el órgano de control de la Ley 25.326 y atiende las denuncias y reclamos de quienes consideren afectados sus derechos.</p>
@@ -63,7 +62,7 @@ $('f').onsubmit=function(e){e.preventDefault();$('err').innerHTML='';
  if(!$('cons').checked)return error('Para enviar tu caso tenés que aceptar el aviso de privacidad.');
  if(APPS_URL.indexOf('http')!==0)return error('El formulario todavía no está conectado. Avisale a Calidad.');
  var b=$('env');b.disabled=true;b.textContent='Enviando…';
- var d={accion:'nuevo',sucursal:CFG.sucursales.length?$('sucursal').value:'',descripcion:$('desc').value,comprobante:$('comp').value,nombre:$('nombre').value,telefono:$('tel').value,email:$('mail').value,mayor:true,consentimiento:true,version_aviso:CFG.version_aviso,web:$('web').value,t:Date.now()-t0,clave:CLAVE};
+ var d={accion:'nuevo',sucursal:CFG.sucursales.length?$('sucursal').value:'',descripcion:$('desc').value,comprobante:'',nombre:$('nombre').value,telefono:$('tel').value,email:$('mail').value,mayor:true,consentimiento:true,version_aviso:CFG.version_aviso,web:$('web').value,t:Date.now()-t0,clave:CLAVE};
  fetch(APPS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
   if(!r.ok){b.disabled=false;b.textContent='Enviar';return error(r.error||'No pudimos enviar tu caso.')}
   $('app').innerHTML='<div class="card ok"><h2>Recibimos tu mensaje</h2><p>Tu número de caso es</p><div class="n">'+esc(r.id)+'</div><p>Lo vamos a derivar al área que corresponde y nos vamos a comunicar con vos. Guardá este número por si necesitás consultarlo.</p></div>'}).catch(function(){b.disabled=false;b.textContent='Enviar';error('No pudimos enviar tu caso. Revisá tu conexión y probá de nuevo; no se duplica si se envía dos veces.')})};
